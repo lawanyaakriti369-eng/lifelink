@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeLink – Emergency Blood Donor Network</title>
+  <meta name="description" content="Find compatible blood donors near you in seconds, raise emergency requests and track them live.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="progress"></div>
+  <div class="bg-glow" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="LifeLink home">
+      <svg viewBox="0 0 200 220" width="26" height="28" aria-hidden="true"><use href="#drop"/></svg>
+      <span>Life<b>Link</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#find" data-nav="find">Find Donors</a>
+      <a href="#request" data-nav="request">Emergency</a>
+      <a href="#banks" data-nav="banks">Blood Banks</a>
+      <a href="#dashboard" data-nav="dashboard">My Dashboard</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="bellBtn" data-action="open-drawer" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span class="badge" id="bellBadge" hidden>0</span>
+      </button>
+      <button class="btn btn-sm btn-primary" id="authBtn" data-action="auth-btn">Sign in</button>
+    </div>
+  </header>
+
+  <!-- shared SVG drop symbol -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="dropGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff6b81"/><stop offset="1" stop-color="#d90f3a"/>
+      </linearGradient>
+      <symbol id="drop" viewBox="0 0 200 220">
+        <path d="M100 8C100 8 28 92 28 145a72 72 0 0 0 144 0C172 92 100 8 100 8Z" fill="url(#dropGrad)"/>
+        <path d="M100 112v56M72 140h56" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main>
+    <!-- ================= HOME ================= -->
+    <section class="view" id="view-home" data-view="home">
+      <div class="hero container">
+        <div class="hero-text">
+          <span class="pill live"><i></i> Live network · <b id="liveCount">0</b> donors available now</span>
+          <h1 class="hero-title">
+            <span class="w">Every</span> <span class="w">second</span> <span class="w">counts.</span>
+            <span class="w accent">Find</span> <span class="w accent">a</span> <span class="w accent">blood</span> <span class="w accent">donor</span>
+            <span class="w">before</span> <span class="w">it's</span> <span class="w">too</span> <span class="w">late.</span>
+          </h1>
+          <p class="hero-sub">LifeLink connects patients and families with compatible, nearby, consenting donors. Raise an emergency request and the right people are alerted instantly.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="#request">🚨 Create Emergency Request</a>
+            <a class="btn btn-ghost btn-lg" href="#find">Find Donors</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><b data-count="0" id="statDonors">0</b><span>Registered donors</span></div>
+            <div class="stat"><b data-count="0" id="statAvail">0</b><span>Available now</span></div>
+            <div class="stat"><b data-count="0" id="statReq">0</b><span>Active requests</span></div>
+            <div class="stat"><b data-count="0" id="statCities">0</b><span>Cities covered</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+          <div class="drop-wrap"><svg viewBox="0 0 200 220"><use href="#drop"/></svg></div>
+          <svg class="heartbeat" viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M0 40H60L75 40 85 8 100 72 112 24 122 40H300" fill="none" stroke="#ff6b81" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head reveal"><span class="eyebrow">How it works</span><h2>From emergency to donor in four steps</h2></div>
+        <div class="steps">
+          <div class="card step reveal"><span class="num">1</span><h3>Register</h3><p>Sign up as a donor or as a patient / family member. Pick your blood group and city.</p></div>
+          <div class="card step reveal"><span class="num">2</span><h3>Raise a request</h3><p>Enter blood group, units, hospital and urgency. It takes under a minute.</p></div>
+          <div class="card step reveal"><span class="num">3</span><h3>Smart alerts</h3><p>Compatible, available and eligible donors nearby are notified and ranked by a match score.</p></div>
+          <div class="card step reveal"><span class="num">4</span><h3>Connect with consent</h3><p>Phone numbers stay hidden until the donor accepts. Track the request until it is fulfilled.</p></div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head reveal"><span class="eyebrow">Features</span><h2>Built for speed, privacy and trust</h2></div>
+        <div class="features">
+          <div class="card feature reveal"><span class="ico">🎯</span><h3>Smart donor matching</h3><p>A transparent score ranks donors on compatibility, distance, availability, eligibility and donation history.</p></div>
+          <div class="card feature reveal"><span class="ico">🔒</span><h3>Consent-first contact</h3><p>Donors choose who can reach them. Numbers are masked until a donor accepts your request.</p></div>
+          <div class="card feature reveal"><span class="ico">📡</span><h3>Live availability</h3><p>Donors flip their status in one tap and everyone sees it update in real time, even across tabs.</p></div>
+          <div class="card feature reveal"><span class="ico">🩸</span><h3>Eligibility tracking</h3><p>Donation history and a countdown to the next safe donation date keep donors healthy.</p></div>
+          <div class="card feature reveal"><span class="ico">🏥</span><h3>Blood bank stock</h3><p>See units available at nearby blood banks and call or navigate in one tap.</p></div>
+          <div class="card feature reveal"><span class="ico">📍</span><h3>Request tracking</h3><p>Follow every request from created to fulfilled, with a timeline and donors who offered help.</p></div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head reveal"><span class="eyebrow">Know your match</span><h2>Who can donate to whom?</h2><p class="muted">Tap a patient's blood group to see which donor groups are compatible.</p></div>
+        <div class="compat reveal" id="compatChart"></div>
+      </div>
+
+      <footer class="footer container">
+        <p><b>LifeLink</b> · Hackathon prototype. Donor and blood bank data shown is sample data. In a real emergency call <b>112</b> and contact your nearest hospital.</p>
+        <p class="muted">Official national blood bank directory: <a href="https://www.eraktkosh.in" target="_blank" rel="noopener">e-RaktKosh</a></p>
+      </footer>
+    </section>
+
+    <!-- ================= FIND DONORS ================= -->
+    <section class="view" id="view-find" data-view="find" hidden>
+      <div class="container">
+        <div class="page-head">
+          <h2>Find blood donors</h2>
+          <p class="muted">Search by blood group and location. Results are ranked by smart match score.</p>
+        </div>
+
+        <form class="card filters" id="filterForm" autocomplete="off">
+          <label class="field"><span>Blood group needed</span><select name="group" id="fGroup"></select></label>
+          <label class="field"><span>Location</span><select name="city" id="fCity"></select></label>
+          <label class="field range"><span>Search radius <output id="radiusOut">25 km</output></span><input type="range" name="radius" min="5" max="100" step="5" value="25"></label>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="compat" checked><span>Include compatible groups</span></label>
+            <label class="check"><input type="checkbox" name="availableOnly" checked><span>Available donors only</span></label>
+            <label class="check"><input type="checkbox" name="eligibleOnly"><span>Hide donors not yet eligible</span></label>
+          </div>
+          <div class="geo-row">
+            <button type="button" class="btn btn-ghost btn-sm" data-action="geo">📍 Use my current location</button>
+            <span class="muted" id="locStatus"></span>
+          </div>
+        </form>
+
+        <div class="results-bar">
+          <div class="results-meta" id="resultsMeta"></div>
+          <div class="live-feed" id="liveFeed" aria-live="polite"></div>
+        </div>
+        <div class="grid" id="donorGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= EMERGENCY REQUESTS ================= -->
+    <section class="view" id="view-request" data-view="request" hidden>
+      <div class="container">
+        <div class="page-head">
+          <h2>Emergency blood requests</h2>
+          <p class="muted">Raise a request and compatible donors within 30 km are alerted instantly.</p>
+        </div>
+        <div class="two-col">
+          <form class="card form-card" id="requestForm" data-form="request" autocomplete="off">
+            <h3>🚨 New request</h3>
+            <div class="form-grid">
+              <label class="field"><span>Patient name</span><input name="patient" required maxlength="60" placeholder="e.g. Ramesh Kumar"></label>
+              <label class="field"><span>Blood group</span><select name="bloodGroup" id="rBloodGroup" required></select></label>
+              <label class="field"><span>Units needed</span><input type="number" name="units" min="1" max="10" value="1" required></label>
+              <label class="field"><span>Urgency</span>
+                <select name="urgency"><option value="critical">Critical (within hours)</option><option value="urgent" selected>Urgent (within a day)</option><option value="planned">Planned (few days)</option></select>
+              </label>
+              <label class="field span2"><span>Hospital / location</span><input name="hospital" required maxlength="80" placeholder="Hospital name and area"></label>
+              <label class="field"><span>City</span><select name="city" id="rCity" required></select></label>
+              <label class="field"><span>Contact name</span><input name="contactName" required maxlength="60"></label>
+              <label class="field span2"><span>Contact phone</span><input name="contactPhone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number"></label>
+              <label class="field span2"><span>Note (optional)</span><textarea name="note" rows="2" maxlength="200" placeholder="Anything donors should know"></textarea></label>
+            </div>
+            <p class="hint">Your number is only shown to donors who offer to help.</p>
+            <button class="btn btn-primary btn-lg" type="submit">Send emergency alert</button>
+          </form>
+
+          <div>
+            <div class="tabs" id="reqTabs" role="tablist">
+              <button class="tab active" data-action="req-tab" data-tab="active">Active</button>
+              <button class="tab" data-action="req-tab" data-tab="mine">My requests</button>
+              <button class="tab" data-action="req-tab" data-tab="closed">Closed</button>
+            </div>
+            <div class="req-list" id="requestList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BLOOD BANKS ================= -->
+    <section class="view" id="view-banks" data-view="banks" hidden>
+      <div class="container">
+        <div class="page-head">
+          <h2>Blood banks</h2>
+          <p class="muted">Live stock at nearby blood banks (sample data). Call ahead to confirm availability.</p>
+        </div>
+        <form class="card filters inline" id="bankFilter" autocomplete="off">
+          <label class="field"><span>Blood group</span><select name="group" id="bankGroup"></select></label>
+          <label class="field"><span>City</span><select name="city" id="bankCity"></select></label>
+        </form>
+        <div class="grid banks" id="bankGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="view" id="view-dashboard" data-view="dashboard" hidden>
+      <div class="container" id="dashboardRoot"></div>
+    </section>
+  </main>
+
+  <!-- ================= MODAL / DRAWER / TOASTS ================= -->
+  <div class="modal" id="modal" hidden aria-hidden="true">
+    <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true">
+      <button class="modal-x" data-action="close-modal" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="drawer" hidden aria-hidden="true">
+    <div class="drawer-panel" id="drawerPanel">
+      <div class="drawer-head"><h3>Alerts</h3><button class="icon-btn" data-action="close-drawer" aria-label="Close">✕</button></div>
+      <div id="drawerBody"></div>
+    </div>
+  </aside>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="animations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
